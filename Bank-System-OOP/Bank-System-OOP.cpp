@@ -11,8 +11,7 @@
 using namespace std;
 
 int main() {
-	clsMainScreen::ShowMainMenue();
-
+	cout << "By Abdallah\n\n";
 	system("pause>0");
 	return 0;
 }
