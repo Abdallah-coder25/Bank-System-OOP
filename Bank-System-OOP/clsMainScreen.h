@@ -8,7 +8,7 @@
 #include "clsUpdateClientScreen.h"
 #include "clsFindClientScreen.h"
 #include "clsTransationScreen.h"
-
+#include "clsManagerUsersScreen.h"
 using namespace std;
 
 class clsMainScreen :protected clsScreen
@@ -83,8 +83,8 @@ private:
 
     static void _ShowManageUsersMenue()
     {
-        cout << "\nUsers Menue Will be here...\n";
-
+        // cout << "\Manager User Menue Will be here...\n";
+        clsManagerUsersScreen::ShowManagerUsersMenue();
     }
 
     static void _ShowEndScreen()

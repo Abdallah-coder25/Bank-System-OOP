@@ -360,12 +360,14 @@ public:
 
     bool Withdraw(double Amount)
     {
-        if (Amount < _AccountBalance) {
+        if (Amount > _AccountBalance) {
+            return false;
+        }
+        else 
+            _AccountBalance -= Amount;
             Save();
             return true;
-        }
-        else
-            return false;
+   
     }
 
     static double GetTotalBalances()

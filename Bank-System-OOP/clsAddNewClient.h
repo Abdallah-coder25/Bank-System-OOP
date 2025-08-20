@@ -26,7 +26,7 @@ private:
 	static  void _Print(clsBankClient Client)
 	{
 		cout << "\nClient Card:";
-		cout << "\n_";
+		cout << "\n---------------------------------------------";
 		cout << "\nFirstName   : " << Client.FirstName;
 		cout << "\nLastName    : " << Client.LastName;
 		cout << "\nFull Name   : " << Client.FullName();
@@ -35,7 +35,7 @@ private:
 		cout << "\nAcc. Number : " << Client.AccountNumber();
 		cout << "\nPassword    : " << Client.PinCode;
 		cout << "\nBalance     : " << Client.AccountBalance;
-		cout << "\n_\n";
+		cout << "\n---------------------------------------------\n";
 
 	}
 public:

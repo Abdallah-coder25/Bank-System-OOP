@@ -43,7 +43,7 @@ private:
     static void _ShowTotalBalancesScreen()
     {
         // cout << "\n Balances Screen will be here.\n";
-        clsTotalBalencesScreen::ShowTotalBalances();
+        clsTotalBalancesScreen::ShowTotalBalances();
 
     }
 
@@ -87,10 +87,7 @@ private:
 
         case enTransactionsMenueOptions::eShowMainMenue:
         {
-
-            //do nothing here the main screen will handle it :-) ;
-
-
+            //No thing
         }
         }
 
