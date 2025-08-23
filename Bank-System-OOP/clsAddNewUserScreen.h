@@ -108,7 +108,12 @@ private:
         {
             Permissions += clsUser::enPermissions::eManage;
         }
-
+        cout << "\nLogin Register? y/n? ";
+        cin >> Answer;
+        if (Answer == 'y' || Answer == 'Y')
+        {
+            Permissions += clsUser::enPermissions::eLoginRegister;
+        }
         return Permissions;
 
     }

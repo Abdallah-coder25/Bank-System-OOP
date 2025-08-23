@@ -182,7 +182,7 @@ public:
     enum enPermissions
     {
         eAll = -1,eListClient = 1,eAddClient = 2,eDeleteClient = 4,
-        eUdpateClient = 8, eFindClient = 16,eTransaction = 32,eManage = 128,eLoginRegister = 256,
+        eUdpateClient = 8, eFindClient = 16,eTransaction = 32,eManage = 64,eLoginRegister = 128,
     };
     struct stLoginRegister
     {
