@@ -83,6 +83,9 @@ public:
 
     static void ShowManagerUsersMenue()
     {
+        if (!CheckAccessRigth(clsUser::enPermissions::eManage)) {
+            return;
+        }
         system("cls");
         _DrawScreenHeader("\Manager User Screen");
 

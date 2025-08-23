@@ -51,6 +51,9 @@ public:
 
     static void ShowUpdateClientScreen()
     {
+        if (!CheckAccessRigth(clsUser::enPermissions::eUdpateClient)) {
+            return;
+        }
 
         _DrawScreenHeader("\tUpdate Client Screen");
 

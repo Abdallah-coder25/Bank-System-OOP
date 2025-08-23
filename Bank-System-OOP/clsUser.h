@@ -3,6 +3,7 @@
 #include <string>
 #include "clsPerson.h"
 #include "clsString.h"
+#include "clsDate.h"
 #include <vector>
 #include <fstream>
 
@@ -16,9 +17,34 @@ private:
     string _UserName;
     string _Password;
     int _Permissions;
-
     bool _MarkedForDelete = false;
 
+    struct stLoginRegister;
+    
+
+    string _PrepareLoginInRecord(string Seperator = "#//#") {
+        string RegisterRecord = "";
+
+        RegisterRecord += clsDate::GetSystemDateTimeString() + Seperator;
+        RegisterRecord += _UserName + Seperator;
+        RegisterRecord += _Password + Seperator;
+        RegisterRecord += to_string(_Permissions);
+
+        return RegisterRecord;
+    }
+    static stLoginRegister _ConverteLoginRegisterToLine(string line, string Seperator) {
+        stLoginRegister loadData;
+
+        vector <string> loadLoginRegisterData = clsString::Split(line, Seperator);
+        if (loadLoginRegisterData.size() >= 4) {
+            loadData.date = loadLoginRegisterData[0];
+            loadData.username = loadLoginRegisterData[1];
+            loadData.password = loadLoginRegisterData[2];
+            loadData.permission = stoi(loadLoginRegisterData[3]);
+        }
+     
+        return loadData;
+    }
     static clsUser _ConvertLinetoUserObject(string Line, string Seperator = "#//#")
     {
         vector<string> vUserData;
@@ -156,7 +182,13 @@ public:
     enum enPermissions
     {
         eAll = -1,eListClient = 1,eAddClient = 2,eDeleteClient = 4,
-        eUdpateClient = 8, eFindClient = 16,eTransaction = 32,eManage = 128
+        eUdpateClient = 8, eFindClient = 16,eTransaction = 32,eManage = 128,eLoginRegister = 256,
+    };
+    struct stLoginRegister
+    {
+        string date; string username;
+        string password;
+        int permission;
     };
 
     clsUser(enMode Mode, string FirstName, string LastName,
@@ -170,7 +202,7 @@ public:
         _Password = Password;
         _Permissions = Permissions;
     }
-
+   
     bool IsEmpty()
     {
         return (_Mode == enMode::EmptyMode);
@@ -316,7 +348,12 @@ public:
         clsUser User = clsUser::Find(UserName);
         return (!User.IsEmpty());
     }
+    static bool IsUserExist(string UserName,string Password)
+    {
 
+        clsUser User = clsUser::Find(UserName,Password);
+        return (!User.IsEmpty());
+    }
     bool Delete()
     {
         vector <clsUser> _vUsers;
@@ -349,7 +386,41 @@ public:
     {
         return _LoadUsersDataFromFile();
     }
+     bool CheckAccessPermissions(enPermissions Permession) {
+        if (this->Permissions == enPermissions::eAll)
+            return true;
+        else if ((Permession & this->Permissions) == Permession)
+            return true;
+        else
+            return false;
+    }
 
+     void RegisterLogin() {
+         string Data = _PrepareLoginInRecord();
+         fstream MyFile;
+         MyFile.open("loginRegister.txt", ios::out | ios::app);
 
+         if (MyFile.is_open()) {
+             MyFile << Data << endl;
+           
+         }
+         MyFile.close();
+     }
+
+     static vector <stLoginRegister> GetLoginRegister() {
+         vector <stLoginRegister> vloginregister;
+         fstream MyFile;
+         MyFile.open("loginRegister.txt", ios::in);
+         if (MyFile.is_open()) {
+             string line;
+             stLoginRegister loginRegister;
+             while (getline(MyFile,line)) {
+                 loginRegister = _ConverteLoginRegisterToLine(line,"#//#");
+                 vloginregister.push_back(loginRegister);
+             }
+             MyFile.close();
+         }
+         return vloginregister;
+   }
 };
 

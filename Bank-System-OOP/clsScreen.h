@@ -1,6 +1,8 @@
 #pragma once
 #include <iostream>
-
+#include "clsUser.h"
+#include "Global.h"
+#include "clsDate.h"
 
 using namespace std;
 
@@ -10,15 +12,29 @@ class clsScreen
 protected:
     static void _DrawScreenHeader(string Title, string SubTitle = "")
     {
+        clsDate date;
+
         cout << "\t\t\t\t\t-----------------------------";
         cout << "\n\n\t\t\t\t " << Title;
         if (SubTitle != "")
         {
             cout << "\n\t\t\t\t\t  " << SubTitle;
         }
-        cout << "\n\t\t\t\t\t-----------------------------\n\n";
+        cout << "\n\t\t\t\t\t-----------------------------\n";
+        cout << "\t\t\t\t\tUser name: " << CurrentUser.UserName;
+        cout << "\n\t\t\t\t\tDate: " << clsDate::DateToString(clsDate()) << "\n\n";
     }
 
+    static bool CheckAccessRigth(clsUser::enPermissions Permission) {
+        if (!CurrentUser.CheckAccessPermissions(Permission)) {
+            cout << "\t\t\t\t----------------------------------------\n";
+            cout << "\t\t\t\t\tAcces Denied!Contact your Access\n";
+            cout << "\t\t\t\t\t----------------------------------------\n";
+            return false;
+        }
+        else
+            return true;
+    }
 
 };
 

@@ -28,6 +28,9 @@ private:
 public:
     static void ShowDeleteClientScreen()
     {
+        if (!CheckAccessRigth(clsUser::enPermissions::eDeleteClient)) {
+            return;
+        }
 
         _DrawScreenHeader("\tDelete Client Screen");
 

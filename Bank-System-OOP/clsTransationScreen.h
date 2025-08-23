@@ -101,7 +101,9 @@ public:
 
     static void ShowTransactionsMenue()
     {
-
+        if (!CheckAccessRigth(clsUser::enPermissions::eTransaction)) {
+            return;
+        }
 
         system("cls");
         _DrawScreenHeader("\tTransactions Screen");

@@ -9,6 +9,8 @@
 #include "clsFindClientScreen.h"
 #include "clsTransationScreen.h"
 #include "clsManagerUsersScreen.h"
+#include "clsLoginRegister.h"
+#include "Global.h"
 using namespace std;
 
 class clsMainScreen :protected clsScreen
@@ -19,13 +21,13 @@ private:
     enum enMainMenueOptions {
         eListClients = 1, eAddNewClient = 2, eDeleteClient = 3,
         eUpdateClient = 4, eFindClient = 5, eShowTransactionsMenue = 6,
-        eManageUsers = 7, eExit = 8
+        eManageUsers = 7, eLoginRegister = 8,eLogout = 9,
     };
 
     static short _ReadMainMenueOption()
     {
-        cout << setw(37) << left << "" << "Choose what do you want to do? [1 to 8]? ";
-        short Choice = clsInputValidate::ReadShortNumberBetween(1, 8, "Enter Number between 1 to 8? ");
+        cout << setw(37) << left << "" << "Choose what do you want to do? [1 to 9]? ";
+        short Choice = clsInputValidate::ReadShortNumberBetween(1, 9, "Enter Number between 1 to 9? ");
         return Choice;
     }
 
@@ -86,11 +88,14 @@ private:
         // cout << "\Manager User Menue Will be here...\n";
         clsManagerUsersScreen::ShowManagerUsersMenue();
     }
+    static void _ShowLoginRegisterMenue() {
 
-    static void _ShowEndScreen()
+        clsLoginRegister::ShowLoginRegisterMenue();
+    }
+    static void _Logout()
     {
-        cout << "\nEnd Screen Will be here...\n";
-
+       // cout << "\nEnd Screen Will be here...\n";
+        CurrentUser = clsUser::Find("", "");
     }
 
     static void _PerfromMainMenueOption(enMainMenueOptions MainMenueOption)
@@ -139,12 +144,13 @@ private:
             _ShowManageUsersMenue();
             _GoBackToMainMenue();
             break;
-
-        case enMainMenueOptions::eExit:
+        case enMainMenueOptions::eLoginRegister:
             system("cls");
-            _ShowEndScreen();
-            //Login();
-
+            _ShowLoginRegisterMenue();
+            _GoBackToMainMenue();
+        case enMainMenueOptions::eLogout:
+            system("cls");
+            _Logout();
             break;
         }
 
@@ -171,7 +177,8 @@ public:
         cout << setw(37) << left << "" << "\t[5] Find Client.\n";
         cout << setw(37) << left << "" << "\t[6] Transactions.\n";
         cout << setw(37) << left << "" << "\t[7] Manage Users.\n";
-        cout << setw(37) << left << "" << "\t[8] Logout.\n";
+        cout << setw(37) << left << "" << "\t[8] Login Register.\n";
+        cout << setw(37) << left << "" << "\t[9] Logout.\n";
         cout << setw(37) << left << "" << "===========================================\n";
 
         _PerfromMainMenueOption((enMainMenueOptions)_ReadMainMenueOption());

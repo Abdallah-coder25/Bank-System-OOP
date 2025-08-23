@@ -77,9 +77,6 @@
     <ClInclude Include="clsManagerUsersScreen.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="clsListUsers.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="clsUser.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -96,6 +93,15 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="clsFindUserScreen.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="clsLoginScreen.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Global.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="clsLoginRegister.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

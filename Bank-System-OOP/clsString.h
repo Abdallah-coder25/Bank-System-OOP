@@ -526,5 +526,11 @@ public:
         return AccountNumber;
     }
 
+    static void ErrorMassage(string massage) {
+        cout << massage << "\n\n";
+    }
+    static void NumberOfAttempts(string message,short i) {
+        cout << message << i << endl;
+    }
 };
 

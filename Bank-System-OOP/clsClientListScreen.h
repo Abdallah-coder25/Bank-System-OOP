@@ -25,7 +25,9 @@ public:
 
     static void ShowClientsList()
     {
-
+        if (!CheckAccessRigth(clsUser::enPermissions::eListClient)) {
+            return;
+        }
 
         vector <clsBankClient> vClients = clsBankClient::GetClientsList();
         string Title = "\t  Client List Screen";

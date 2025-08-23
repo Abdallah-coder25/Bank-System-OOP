@@ -29,6 +29,9 @@ public:
 
     static void ShowFindClientScreen()
     {
+        if (!CheckAccessRigth(clsUser::enPermissions::eFindClient)) {
+            return;
+        }
 
         _DrawScreenHeader("\tFind Client Screen");
 

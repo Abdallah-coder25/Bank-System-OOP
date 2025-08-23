@@ -17,6 +17,9 @@ private:
 	short _Day = 1;
 	short _Month = 1;
 	short _Year = 1900;
+	int _Hour;
+	int _Minute;
+	int _Second;
 
 public:
 
@@ -27,6 +30,9 @@ public:
 		_Day = now->tm_mday;
 		_Month = now->tm_mon + 1;
 		_Year = now->tm_year + 1900;
+		_Hour = now->tm_hour;    
+		_Minute = now->tm_min;   
+		_Second = now->tm_sec;
 	}
 
 	clsDate(string sDate)
@@ -86,6 +92,33 @@ public:
 		return _Year;
 	}
 	__declspec(property(get = GetYear, put = SetYear)) short Year;
+
+	void SetHour(short hour) {
+		_Hour = hour;
+	}
+
+	short GetHour() {
+		return _Hour;
+	}
+	__declspec(property(get = GetHour, put = SetHour)) short Hours;
+
+	void SetMinute(short Minute) {
+		_Minute = Minute;
+	}
+
+	short GetMinute() {
+		return _Minute;
+	}
+	__declspec(property(get = GetMinute, put = SetMinute)) short Minute;
+
+	void SetSeconde(short Second) {
+		_Second = Second;
+	}
+
+	short GetSecond() {
+		return _Second;
+	}
+	__declspec(property(get = GetSecond, put = SetSeconde)) short Second;
 
 	void Print()
 	{
@@ -147,6 +180,22 @@ public:
 	static string DateToString(clsDate Date)
 	{
 		return  to_string(Date.Day) + "/" + to_string(Date.Month) + "/" + to_string(Date.Year);
+	}
+	static string GetSystemDateTimeString()
+	{
+
+		time_t t = time(0);
+		tm* now = localtime(&t);
+		short days, month, years, hour, minute, second;
+		days = now->tm_mday;
+		month = now->tm_mon + 1;
+		years= now->tm_year + 1900;
+		hour = now->tm_hour;
+		minute = now->tm_min;
+		second = now->tm_sec;
+		string TodayDate =  to_string(days) + "/" + to_string(month) + "/" + to_string(years) +
+			                " - " + to_string(hour) + ":" + to_string(minute) + ":" + to_string(second);
+		return TodayDate;
 	}
 
 	string DateToString()

@@ -41,6 +41,9 @@ private:
 public:
 	static void AddNewClient()
 	{
+		if (!CheckAccessRigth(clsUser::enPermissions::eAddClient)) {
+			return;
+		}
 		_DrawScreenHeader("\tAdd New Client Screen:");
 		string AccountNumber = "";
 		cout << "\nPlease Enter Account Number: ";
