@@ -526,6 +526,20 @@ public:
         return AccountNumber;
     }
 
+    static string ReadAccountNumber(string message)
+    {
+        string AccountNumber = "";
+        cout << message;
+        cin >> AccountNumber;
+        while (cin.fail()) {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Please enter a string: ";
+            cin >> AccountNumber;
+        }
+        return AccountNumber;
+    }
+
     static void ErrorMassage(string massage) {
         cout << massage << "\n\n";
     }

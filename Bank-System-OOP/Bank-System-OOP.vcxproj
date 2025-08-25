@@ -138,7 +138,7 @@
     <ClInclude Include="clsFindUserScreen.h" />
     <ClInclude Include="clsInputValidate.h" />
     <ClInclude Include="clsListUsersScreen.h" />
-    <ClInclude Include="clsLoginRegister.h" />
+    <ClInclude Include="clsLoginRegisterScreen.h" />
     <ClInclude Include="clsLoginScreen.h" />
     <ClInclude Include="clsMainScreen.h" />
     <ClInclude Include="clsManagerUsersScreen.h" />
@@ -148,6 +148,9 @@
     <ClInclude Include="clsString.h" />
     <ClInclude Include="clsTotalBalencesScreen.h" />
     <ClInclude Include="clsTransationScreen.h" />
+    <ClInclude Include="clsTransferBalence.h" />
+    <ClInclude Include="clsTransferLog.h" />
+    <ClInclude Include="clsTransferLogScreen.h" />
     <ClInclude Include="clsUpdateClientScreen.h" />
     <ClInclude Include="clsUpdateUserScreen.h" />
     <ClInclude Include="clsUser.h" />

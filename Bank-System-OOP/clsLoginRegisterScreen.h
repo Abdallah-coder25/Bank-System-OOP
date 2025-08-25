@@ -1,6 +1,7 @@
 #pragma once
 
 #include <iostream>
+#include <iomanip>
 #include "clsScreen.h"
 #include "clsUser.h"
 class clsLoginRegister : public clsScreen

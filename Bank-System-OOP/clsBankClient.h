@@ -10,7 +10,6 @@ using namespace std;
 class clsBankClient : public clsPerson
 {
 private:
-
     enum enMode { EmptyMode = 0, UpdateMode = 1, AddNewMode = 2 };
     enMode _Mode;
 
@@ -18,6 +17,50 @@ private:
     string _PinCode;
     float _AccountBalance;
     bool _MarkedForDelete = false;
+
+    struct stTransferLogRecord;
+    
+
+    string _PrepareTransferlogRecord(double Amount, clsBankClient DestinationClient, string username, string Seperator = "#//#") {
+        string LoadDate;
+        LoadDate += clsDate::GetSystemDateTimeString() + Seperator;
+        LoadDate += _AccountNumber + Seperator;
+        LoadDate += DestinationClient._AccountNumber + Seperator;
+        LoadDate += to_string(Amount) + Seperator;
+        LoadDate += to_string(_AccountBalance) + Seperator;
+        LoadDate += to_string(DestinationClient.AccountBalance) + Seperator;
+        LoadDate += username;
+        return LoadDate;
+    }
+
+    void _RegisterTransferLog(double Amount, clsBankClient DestinationClient, string username) {
+        string Data = _PrepareTransferlogRecord(Amount,DestinationClient,username);
+        fstream MyFile;
+        MyFile.open("TransferLog.txt", ios::out | ios::app);
+
+        if (MyFile.is_open()) {
+            MyFile << Data << endl;
+
+        }
+        MyFile.close();
+    }
+
+    static stTransferLogRecord _ConverteTransferLogRegisterToLine(string line, string Seperator) {
+        stTransferLogRecord loadData;
+
+        vector <string> loadLoginRegisterData = clsString::Split(line, Seperator);
+        if (loadLoginRegisterData.size() >= 7) {
+            loadData.date = loadLoginRegisterData[0];
+            loadData.SourceAccount = loadLoginRegisterData[1];
+            loadData.DestinateurAccounct = loadLoginRegisterData[2];
+            loadData.AmountTransfer = stoi(loadLoginRegisterData[3]);
+            loadData.NewBalenceToSoucreAccount = stoi(loadLoginRegisterData[4]);
+            loadData.NewBalenceToDestinateurAccount = stoi(loadLoginRegisterData[5]);
+            loadData.UserName = loadLoginRegisterData[6];
+        }
+
+        return loadData;
+    }
 
     static clsBankClient _ConvertLinetoClientObject(string Line, string Seperator = "#//#")
     {
@@ -150,8 +193,6 @@ private:
     }
 
 public:
-
-
     clsBankClient(enMode Mode, string FirstName, string LastName,
         string Email, string Phone, string AccountNumber, string PinCode,
         float AccountBalance) :
@@ -164,6 +205,14 @@ public:
         _AccountBalance = AccountBalance;
 
     }
+
+    struct  stTransferLogRecord
+    {
+        string date; string SourceAccount; string DestinateurAccounct;
+        double AmountTransfer; double NewBalenceToSoucreAccount;
+        double NewBalenceToDestinateurAccount; string UserName;
+    };
+
 
     bool IsEmpty()
     {
@@ -383,6 +432,33 @@ public:
         }
 
         return TotalBalances;
+    }
+
+    bool TransferBalence(double Amount, clsBankClient& DestinationClient) {
+        
+        if (Withdraw(Amount)) {
+            DestinationClient.Deposit(Amount);
+            _RegisterTransferLog(Amount, DestinationClient, CurrentUser.UserName);
+            return true;
+        }
+        else
+            return false;
+    }
+
+    static vector <stTransferLogRecord> GetTransferLogRegister() {
+        vector <stTransferLogRecord> vTransferLogregister;
+        fstream MyFile;
+        MyFile.open("TransferLog.txt", ios::in);
+        if (MyFile.is_open()) {
+            string line;
+            stTransferLogRecord transferlogRegister;
+            while (getline(MyFile, line)) {
+                transferlogRegister = _ConverteTransferLogRegisterToLine(line, "#//#");
+                vTransferLogregister.push_back(transferlogRegister);
+            }
+            MyFile.close();
+        }
+        return vTransferLogregister;
     }
 
 };
