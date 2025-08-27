@@ -149,7 +149,6 @@
     <ClInclude Include="clsTotalBalencesScreen.h" />
     <ClInclude Include="clsTransationScreen.h" />
     <ClInclude Include="clsTransferBalence.h" />
-    <ClInclude Include="clsTransferLog.h" />
     <ClInclude Include="clsTransferLogScreen.h" />
     <ClInclude Include="clsUpdateClientScreen.h" />
     <ClInclude Include="clsUpdateUserScreen.h" />

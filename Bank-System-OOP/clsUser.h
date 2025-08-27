@@ -1,11 +1,12 @@
 #pragma once
 #include <iostream>
 #include <string>
+#include <vector>
+#include <fstream>
 #include "clsPerson.h"
 #include "clsString.h"
 #include "clsDate.h"
-#include <vector>
-#include <fstream>
+#include "clsUtil.h"
 
 using namespace std;
 class clsUser : public clsPerson
@@ -21,7 +22,6 @@ private:
 
     struct stLoginRegister;
     
-
     string _PrepareLoginInRecord(string Seperator = "#//#") {
         string RegisterRecord = "";
 
@@ -45,6 +45,7 @@ private:
      
         return loadData;
     }
+
     static clsUser _ConvertLinetoUserObject(string Line, string Seperator = "#//#")
     {
         vector<string> vUserData;
@@ -54,7 +55,7 @@ private:
             return _GetEmptyUserObject();
         }
         return clsUser(enMode::UpdateMode, vUserData[0], vUserData[1], vUserData[2],
-            vUserData[3], vUserData[4], vUserData[5], stoi(vUserData[6]));
+            vUserData[3], vUserData[4],vUserData[5], stoi(vUserData[6]));
 
     }
 

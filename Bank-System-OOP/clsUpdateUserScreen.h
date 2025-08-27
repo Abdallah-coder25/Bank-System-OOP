@@ -122,7 +122,7 @@ private:
             Permissions += clsUser::enPermissions::eLoginRegister;
         }
 
-        cout << "\TransferLog Register? y/n? ";
+        cout << "\nTransferLog Register? y/n? ";
         cin >> Answer;
         if (Answer == 'y' || Answer == 'Y')
         {

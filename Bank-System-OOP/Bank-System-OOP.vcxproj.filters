@@ -107,9 +107,6 @@
     <ClInclude Include="clsTransferBalence.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="clsTransferLog.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="clsTransferLogScreen.h">
       <Filter>Header Files</Filter>
     </ClInclude>
