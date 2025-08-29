@@ -11,6 +11,7 @@
 #include "clsManagerUsersScreen.h"
 #include "clsLoginRegisterScreen.h"
 #include "clsTransferLogScreen.h"
+#include "clsCurrancyExchangeMainScreen.h"
 #include "Global.h"
 using namespace std;
 
@@ -22,7 +23,7 @@ private:
     enum enMainMenueOptions {
         eListClients = 1, eAddNewClient = 2, eDeleteClient = 3,
         eUpdateClient = 4, eFindClient = 5, eShowTransactionsMenue = 6,
-        eManageUsers = 7, eLoginRegister = 8,eTransferLogScreen = 9,eLogout = 10,
+        eManageUsers = 7, eLoginRegister = 8,eTransferLogScreen = 9,eCurrencyExchange = 10,eLogout = 11,
     };
 
     static short _ReadMainMenueOption()
@@ -97,6 +98,10 @@ private:
     {
         clsTransferLogScreen::ShowTransferLogRegisterMenue();
     }
+    static void _ShowCurrencyExhancheScreen()
+    {
+        clsCurrancyExchangeMainScreen::ShowCurrencyExchangeMenue();
+    }
     static void _Logout()
     {
        // cout << "\nEnd Screen Will be here...\n";
@@ -157,6 +162,10 @@ private:
             system("cls");
             _ShowTransferLogScreen();
             _GoBackToMainMenue();
+        case enMainMenueOptions::eCurrencyExchange:
+            system("cls");
+            _ShowCurrencyExhancheScreen();
+            _GoBackToMainMenue();
         case enMainMenueOptions::eLogout:
             system("cls");
             _Logout();
@@ -188,7 +197,8 @@ public:
         cout << setw(37) << left << "" << "\t[7] Manage Users.\n";
         cout << setw(37) << left << "" << "\t[8] Login Register.\n";
         cout << setw(37) << left << "" << "\t[9] Transferlog Register.\n";
-        cout << setw(37) << left << "" << "\t[10] Logout.\n";
+        cout << setw(37) << left << "" << "\t[10]  Currency Exchange.\n";
+        cout << setw(37) << left << "" << "\t[11] Logout.\n";
         cout << setw(37) << left << "" << "===========================================\n";
 
         _PerfromMainMenueOption((enMainMenueOptions)_ReadMainMenueOption());

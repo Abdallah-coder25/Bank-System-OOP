@@ -1,16 +1,6 @@
 #include<iostream>
-//#include <fstream>
-//#include <vector>
-//#include <iomanip>
-//#include "clsString.h"
-//#include "clsDate.h"
-//#include "clsUtil.h"
-//#include "clsInputValidate.h"
-//#include "clsBankClient.h"
-//#include "clsMainScreen.h"
 #include "clsLoginScreen.h"
 using namespace std;
-
 
 int main() {
 
@@ -21,3 +11,6 @@ int main() {
 	system("pause>0");
 	return 0;
 }
+
+
+
