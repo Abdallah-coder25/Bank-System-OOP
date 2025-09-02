@@ -214,7 +214,7 @@ public:
 
     }
 
-    static string  EncryptText(string Text, short EncryptionKey=2)
+    static string  EncryptText(string Text, short EncryptionKey=3)
     {
 
         for (int i = 0; i < Text.length(); i++)
@@ -228,7 +228,7 @@ public:
 
     }
 
-    static string  DecryptText(string Text, short EncryptionKey=2)
+    static string  DecryptText(string Text, short EncryptionKey=3)
     {
 
         for (int i = 0; i < Text.length(); i++)
@@ -240,6 +240,29 @@ public:
         return Text;
 
     }
+
+    static bool CheckToCharactare(string text, char punctution) {
+        for (short i = 0; i < text.length(); i++) {
+            if (text[i] == punctution)
+                return true;
+        }
+        return false;
+    }
+
+    static bool CheckToEmail(string email) {
+        string check = "gmail.com";
+
+        size_t atPos = email.find('@');
+
+        if (atPos == string::npos)  
+            return false;
+
+       
+        string domain = email.substr(atPos + 1);
+
+        return (domain == check);
+    }
+
 
     static string NumberToText(int Number)
     {

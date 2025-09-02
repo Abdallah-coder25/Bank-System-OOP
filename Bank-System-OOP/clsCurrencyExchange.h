@@ -1,57 +1,262 @@
 #pragma once
-#include <iostream>
-#include <string>
-using namespace std;
 
-class clsCurrencyExchange
+#include<iostream>
+#include<string>
+#include "clsString.h"
+#include <vector>
+#include <fstream>
+class clsCurrency
 {
+
 private:
-	string _Country;
-	string _Code;
-	string _Name;
-	float _Rate;
+
+    enum enMode { EmptyMode = 0, UpdateMode = 1 };
+    enMode _Mode;
+
+    string _Country;
+    string _CurrencyCode;
+    string _CurrencyName;
+    float _Rate;
+
+    static clsCurrency _ConvertLinetoCurrencyObject(string Line, string Seperator = "#//#")
+    {
+        vector<string> vCurrencyData;
+        vCurrencyData = clsString::Split(Line, Seperator);
+
+        return clsCurrency(enMode::UpdateMode, vCurrencyData[0], vCurrencyData[1], vCurrencyData[2],
+            stod(vCurrencyData[3]));
+
+    }
+
+    static string _ConverCurrencyObjectToLine(clsCurrency Currency, string Seperator = "#//#")
+    {
+
+        string stCurrencyRecord = "";
+        stCurrencyRecord += Currency.Country() + Seperator;
+        stCurrencyRecord += Currency.CurrencyCode() + Seperator;
+        stCurrencyRecord += Currency.CurrencyName() + Seperator;
+        stCurrencyRecord += to_string(Currency.Rate());
+
+        return stCurrencyRecord;
+
+    }
+
+    static  vector <clsCurrency> _LoadCurrencysDataFromFile()
+    {
+
+        vector <clsCurrency> vCurrencys;
+
+        fstream MyFile;
+        MyFile.open("Currency.txt", ios::in);//read Mode
+
+        if (MyFile.is_open())
+        {
+
+            string Line;
+
+            while (getline(MyFile, Line))
+            {
+
+                clsCurrency Currency = _ConvertLinetoCurrencyObject(Line);
+
+                vCurrencys.push_back(Currency);
+            }
+
+            MyFile.close();
+
+        }
+
+        return vCurrencys;
+
+    }
+
+    static void _SaveCurrencyDataToFile(vector <clsCurrency> vCurrencys)
+    {
+
+        fstream MyFile;
+        MyFile.open("Currency.txt", ios::out);//overwrite
+
+        string DataLine;
+
+        if (MyFile.is_open())
+        {
+
+            for (clsCurrency C : vCurrencys)
+            {
+                DataLine = _ConverCurrencyObjectToLine(C);
+                MyFile << DataLine << endl;
+
+
+
+            }
+
+            MyFile.close();
+
+        }
+
+    }
+
+    void _Update()
+    {
+        vector <clsCurrency> _vCurrencys;
+        _vCurrencys = _LoadCurrencysDataFromFile();
+
+        for (clsCurrency& C : _vCurrencys)
+        {
+            if (C.CurrencyCode() == CurrencyCode())
+            {
+                C = *this;
+                break;
+            }
+
+        }
+
+        _SaveCurrencyDataToFile(_vCurrencys);
+
+    }
+
+    static clsCurrency _GetEmptyCurrencyObject()
+    {
+        return clsCurrency(enMode::EmptyMode, "", "", "", 0);
+    }
 
 public:
-	clsCurrencyExchange(string Country, string Code, string Name, float Rate) {
-		_Country = Country;
-		_Code = Code;
-		_Name = Name;
-		_Rate = Rate;
-	}
-	void SetCountry(string country) {
-		_Country = country;
-	}
-	string GetCountry(){
-		return _Country;
-		}
-	_declspec(property(get = GetCountry, put = SetCountry)) string Country;
+
+    clsCurrency(enMode Mode, string Country, string CurrencyCode, string CurrencyName, float Rate)
+    {
+        _Mode = Mode;
+        _Country = Country;
+        _CurrencyCode = CurrencyCode;
+        _CurrencyName = CurrencyName;
+        _Rate = Rate;
+    }
+
+    static vector <clsCurrency> GetAllUSDRates()
+    {
+
+        return _LoadCurrencysDataFromFile();
+
+    }
+
+    bool IsEmpty()
+    {
+        return (_Mode == enMode::EmptyMode);
+    }
+
+    string Country()
+    {
+        return _Country;
+    }
+
+    string CurrencyCode()
+    {
+        return _CurrencyCode;
+    }
+
+    string CurrencyName()
+    {
+        return _CurrencyName;
+    }
+
+    void UpdateRate(float NewRate)
+    {
+        _Rate = NewRate;
+        _Update();
+    }
+
+    float Rate()
+    {
+        return _Rate;
+    }
 
 
-	void SetCode(string code) {
-		_Code = code;
-	}
-	string GetCode() {
-		return _Code;
-	}
-	_declspec(property(get = GetCode, put = SetCode)) string Code;
+    static   clsCurrency FindByCode(string CurrencyCode)
+    {
 
+        CurrencyCode = clsString::UpperAllString(CurrencyCode);
 
-	void SetName(string name) {
-		_Name = name;
-	}
-	string GetName() {
-		return _Name;
-	}
-	_declspec(property(get = GetName, put = SetName)) string Name;
+        fstream MyFile;
+        MyFile.open("Currency.txt", ios::in);//read Mode
 
+        if (MyFile.is_open())
+        {
+            string Line;
+            while (getline(MyFile, Line))
+            {
+                clsCurrency Currency = _ConvertLinetoCurrencyObject(Line);
+                if (Currency.CurrencyCode() == CurrencyCode)
+                {
+                    MyFile.close();
+                    return Currency;
+                }
+            }
 
-	void SetRate(float rate) {
-		_Rate = rate;
-	}
-	float GetRate() {
-		return _Rate;
-	}
-	_declspec(property(get = GetRate, put = SetRate)) float Rate;
+            MyFile.close();
+
+        }
+
+        return _GetEmptyCurrencyObject();
+
+    }
+
+    static   clsCurrency FindByCountry(string Country)
+    {
+        Country = clsString::UpperAllString(Country);
+
+        fstream MyFile;
+        MyFile.open("Currency.txt", ios::in);//read Mode
+
+        if (MyFile.is_open())
+        {
+            string Line;
+            while (getline(MyFile, Line))
+            {
+                clsCurrency Currency = _ConvertLinetoCurrencyObject(Line);
+                if (clsString::UpperAllString(Currency.Country()) == Country)
+                {
+                    MyFile.close();
+                    return Currency;
+                }
+
+            }
+
+            MyFile.close();
+
+        }
+
+        return _GetEmptyCurrencyObject();
+
+    }
+
+    static bool IsCurrencyExist(string CurrencyCode)
+    {
+        clsCurrency C1 = clsCurrency::FindByCode(CurrencyCode);
+        return (!C1.IsEmpty());
+
+    }
+
+    static vector <clsCurrency> GetCurrenciesList()
+    {
+        return _LoadCurrencysDataFromFile();
+    }
+
+    float ConvertToUSD(float Amount)
+    {
+        return (float)(Amount / Rate());
+    }
+
+    float ConvertToOtherCurrency(float Amount, clsCurrency Currency2)
+    {
+        float AmountInUSD = ConvertToUSD(Amount);
+
+        if (Currency2.CurrencyCode() == "USD")
+        {
+            return AmountInUSD;
+        }
+
+        return (float)(AmountInUSD * Currency2.Rate());
+
+    }
 
 };
 

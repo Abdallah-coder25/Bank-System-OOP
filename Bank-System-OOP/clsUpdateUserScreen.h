@@ -10,6 +10,12 @@ class clsUpdateUserScreen :protected clsScreen
 {
 private:
 
+    static bool Check(string email) {
+        if (!(clsUtil::CheckToEmail(email)) || clsUser::FindEmail(email)) {
+            cout << "\nDidn't put: @gmail.com or The email existing\n";
+            return true;
+        }
+    }
 
     static void _ReadUserInfo(clsUser& User)
     {
@@ -19,8 +25,10 @@ private:
         cout << "\nEnter LastName: ";
         User.LastName = clsInputValidate::ReadString();
 
-        cout << "\nEnter Email: ";
-        User.Email = clsInputValidate::ReadString();
+        do {
+            cout << "\nEnter Email: ";
+            User.Email = clsInputValidate::ReadString();
+        } while (Check(User.Email));
 
         cout << "\nEnter Phone: ";
         User.Phone = clsInputValidate::ReadString();
@@ -127,6 +135,12 @@ private:
         if (Answer == 'y' || Answer == 'Y')
         {
             Permissions += clsUser::enPermissions::eTransferLog;
+        }
+        cout << "\nCurrency Exchange? y/n? ";
+        cin >> Answer;
+        if (Answer == 'y' || Answer == 'Y')
+        {
+            Permissions += clsUser::enPermissions::eCurrency;
         }
 
         return Permissions;

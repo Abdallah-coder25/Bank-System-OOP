@@ -27,6 +27,7 @@ private:
 
         RegisterRecord += clsDate::GetSystemDateTimeString() + Seperator;
         RegisterRecord += _UserName + Seperator;
+      //  RegisterRecord += clsUtil::EncryptText(_Password) + Seperator;
         RegisterRecord += _Password + Seperator;
         RegisterRecord += to_string(_Permissions);
 
@@ -39,6 +40,7 @@ private:
         if (loadLoginRegisterData.size() >= 4) {
             loadData.date = loadLoginRegisterData[0];
             loadData.username = loadLoginRegisterData[1];
+           // loadData.password = clsUtil::DecryptText(loadLoginRegisterData[2]);
             loadData.password = loadLoginRegisterData[2];
             loadData.permission = stoi(loadLoginRegisterData[3]);
         }
@@ -56,7 +58,7 @@ private:
         }
         return clsUser(enMode::UpdateMode, vUserData[0], vUserData[1], vUserData[2],
             vUserData[3], vUserData[4],vUserData[5], stoi(vUserData[6]));
-
+           //clsUtil::DecryptText(vUserData[5])
     }
 
     static string _ConverUserObjectToLine(clsUser User, string Seperator = "#//#")
@@ -68,6 +70,7 @@ private:
         UserRecord += User.Email + Seperator;
         UserRecord += User.Phone + Seperator;
         UserRecord += User.UserName + Seperator;
+     // UserRecord += clsUtil::EncryptText(User.Password) + Seperator;
         UserRecord += User.Password + Seperator;
         UserRecord += to_string(User.Permissions);
 
@@ -184,7 +187,7 @@ public:
     {
         eAll = -1, eListClient = 1, eAddClient = 2, eDeleteClient = 4,
         eUdpateClient = 8, eFindClient = 16, eTransaction = 32, eManage = 64,
-        eLoginRegister = 128, eTransferLog = 256,
+        eLoginRegister = 128, eTransferLog = 256, eCurrency = 512,
     };
     struct stLoginRegister
     {
@@ -298,6 +301,30 @@ public:
 
         }
         return _GetEmptyUserObject();
+    }
+
+
+    static bool FindEmail(string email)
+    {
+
+        fstream MyFile;
+        MyFile.open("Users.txt", ios::in);//read Mode
+
+        if (MyFile.is_open())
+        {
+            string Line;
+            while (getline(MyFile, Line))
+            {
+                clsUser User = _ConvertLinetoUserObject(Line);
+                if (User.Email == email)
+                {
+                    MyFile.close();
+                    return true;
+                }
+            }
+            MyFile.close();
+        }
+        return false;
     }
 
     enum enSaveResults { svFaildEmptyObject = 0, svSucceeded = 1, svFaildUserExists = 2 };

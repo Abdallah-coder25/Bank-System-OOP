@@ -32,16 +32,16 @@ private:
        ShowCurrencyExchangeMenue();
     }
     static void _ShowListCurrencies() {
-        clsListCurrencies::ShowListCurrencies();
+        clsCurrenciesListScreen::ShowCurrenciesListScreen();
     }
     static void _ShowFindCurrency() {
-        clsFindCurrency::ShowFindCurrency();
+        clsFindCurrencyScreen::ShowFindCurrencyScreen ();
     }
     static void _ShowUpdateRate() {
-        clsUpdateRateScreen::ShowUpdateRate();
+        clsUpdateCurrencyRateScreen::ShowUpdateCurrencyRateScreen();
     }
     static void _ShowCurrencyCalculator() {
-        clsCurrencyCalculatorScreen::ShowCurrencyCalculator();
+        clsCurrencyCalculatorScreen::ShowCurrencyCalculatorScreen();
     }
     static void _ShowMianMenue() {
 
